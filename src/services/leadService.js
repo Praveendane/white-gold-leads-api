@@ -134,4 +134,4 @@ async function updateLead(id, updates) {
   return data;
 }
 
-module.exports = { createLead, getLeads, getLeadById, updateLead };
+module.exports = { createLead, getLeads, getLeadById, updateLead, };

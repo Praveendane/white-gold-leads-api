@@ -1,23 +1,24 @@
-require("dotenv").config();
-
 const express = require("express");
-const apiKeyAuth = require("../src/middleware/apiKeyAuth");
-const leadRoutes = require("../src/routes/leadRoutes");
+require("dotenv").config();
 
 const app = express();
 
-app.use(express.json());
-app.use("/api/leads", leadRoutes);
+const apiKeyAuth = require("../src/middleware/apiKeyAuth");
+const leadRoutes = require("../src/routes/leadRoutes");
 
-// Apply authentication to all routes
+app.use(express.json());
+
+// Apply authentication before registering API routes
 app.use(apiKeyAuth);
 
-// Health endpoint
+// Register lead routes
+app.use("/api/leads", leadRoutes);
+
 app.get("/", (req, res) => {
-    res.status(200).json({
-        success: true,
-        message: "White & Gold Leads API is running"
-    });
+  res.status(200).json({
+    success: true,
+    message: "White & Gold Leads API is running",
+  });
 });
 
 module.exports = app;
