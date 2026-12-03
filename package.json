@@ -1,0 +1,20 @@
+
+{
+  "name": "leads-api",
+  "version": "1.0.0",
+  "description": "Real Estate Leads API - White & Gold AI Solutions Assessment",
+  "main": "api/server.js",
+  "scripts": {
+    "start": "node api/server.js",
+    "dev": "nodemon api/server.js",
+    "test": "jest --runInBand"
+  },
+  "keywords": [
+    "nodejs",
+    "express",
+    "supabase",
+    "real-estate",
+    "leads-api"
+  ],
+  "type": "commonjs"
+}
