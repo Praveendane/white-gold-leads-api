@@ -2,10 +2,12 @@ require("dotenv").config();
 
 const express = require("express");
 const apiKeyAuth = require("../src/middleware/apiKeyAuth");
+const leadRoutes = require("../src/routes/leadRoutes");
 
 const app = express();
 
 app.use(express.json());
+app.use("/api/leads", leadRoutes);
 
 // Apply authentication to all routes
 app.use(apiKeyAuth);
