@@ -8,7 +8,7 @@ jest.mock("../src/services/leadService", () => ({
 }));
 
 const request = require("supertest");
-const app = require("../api/index");
+const app = require("../index");
 const leadService = require("../src/services/leadService");
 
 const testLead = {
